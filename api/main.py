@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 from database import get_db
 from models import Produto
-from schemas import  ProdutoCreate ,ProdutoResponse
+from schemas import  ProdutoRequest ,ProdutoResponse
 
 app = FastAPI(title="Cadastro de Produtos")
 
@@ -40,7 +40,7 @@ def listar_produtos(
     status_code=status.HTTP_201_CREATED
 )
 def criar_produto(
-    produto: ProdutoCreate,
+    produto: ProdutoRequest,
     db: Session = Depends(get_db)
 ):
     novo_produto = Produto(**produto.model_dump())
@@ -50,3 +50,27 @@ def criar_produto(
     db.refresh(novo_produto)
 
     return novo_produto
+
+
+@app.put("/produtos/{id}", response_model=ProdutoResponse)
+def atualizar_produto(
+    id: int,
+    produto: ProdutoRequest,
+    db: Session = Depends(get_db)
+):
+    produto_existente = db.get(Produto, id)
+
+    if produto_existente is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Produto não encontrado"
+        )
+
+    produto_existente.nome = produto.nome
+    produto_existente.preco = produto.preco
+    produto_existente.ativo = produto.ativo
+
+    db.commit()
+    db.refresh(produto_existente)
+
+    return produto_existente
