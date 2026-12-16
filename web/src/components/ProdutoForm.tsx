@@ -38,6 +38,7 @@ export default function ProdutoForm({
             value={produto.nome}
             maxLength={100}
             required
+            placeholder="Nome do produto"
             onChange={event =>
               onChange({
                 ...produto,
@@ -56,6 +57,7 @@ export default function ProdutoForm({
             max="99999999.99"
             step="0.01"
             required
+            placeholder="0,00"
             onChange={event =>
               onChange({
                 ...produto,
@@ -65,7 +67,7 @@ export default function ProdutoForm({
           />
         </label>
 
-        <label>
+        <label className="checkbox-label">
           <input
             type="checkbox"
             checked={produto.ativo}
@@ -81,19 +83,25 @@ export default function ProdutoForm({
 
         {erro && <p role="alert">{erro}</p>}
 
-        <button type="submit">
-          {salvando
-            ? 'Salvando...'
-            : editando
-              ? 'Salvar alterações'
-              : 'Cadastrar'}
-        </button>
+        <div className="form-actions">
+            {editando && (
+                <button
+                className="button-secondary"
+                type="button"
+                onClick={onCancel}
+                >
+                Cancelar
+                </button>
+            )}
 
-        {editando && (
-          <button type="button" onClick={onCancel}>
-            Cancelar
-          </button>
-        )}
+            <button type="submit">
+                {salvando
+                ? 'Salvando...'
+                : editando
+                    ? 'Salvar alterações'
+                    : 'Cadastrar'}
+            </button>
+        </div>
       </fieldset>
     </form>
   )
