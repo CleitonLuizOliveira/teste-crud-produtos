@@ -2,9 +2,11 @@ import type { Produto } from '../types'
 
 interface Props {
   produtos: Produto[]
+  onEdit: (produto: Produto) => void
+  salvando: boolean
 }
 
-export default function ProdutoList({ produtos }: Props) {
+export default function ProdutoList({ produtos, onEdit, salvando }: Props) {
   if (!produtos.length) {
     return <p>Nenhum produto encontrado.</p>
   }
@@ -18,6 +20,7 @@ export default function ProdutoList({ produtos }: Props) {
           <th>Preço</th>
           <th>Status</th>
           <th>Data de cadastro</th>
+          <th>Ações</th>
         </tr>
       </thead>
 
@@ -36,6 +39,15 @@ export default function ProdutoList({ produtos }: Props) {
             <td>
               {new Date(produto.data_cadastro)
                 .toLocaleDateString('pt-BR')}
+            </td>
+            <td>
+              <button
+                  type="button"
+                  disabled={salvando}
+                  onClick={() => onEdit(produto)}
+              >
+                  Editar
+              </button>
             </td>
           </tr>
         ))}
